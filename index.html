@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmer Team - The Code Masters</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+        }
+
+        /* 3D Animated background elements */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .code-symbol {
+            position: absolute;
+            color: rgba(0, 255, 255, 0.15);
+            font-size: 3rem;
+            font-weight: bold;
+            animation: float3D 8s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .code-symbol:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .code-symbol:nth-child(2) { top: 20%; right: 15%; animation-delay: 1.5s; }
+        .code-symbol:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 3s; }
+        .code-symbol:nth-child(4) { bottom: 20%; right: 25%; animation-delay: 4.5s; }
+        .code-symbol:nth-child(5) { top: 50%; left: 5%; animation-delay: 6s; }
+        .code-symbol:nth-child(6) { top: 60%; right: 10%; animation-delay: 7.5s; }
+
+        @keyframes float3D {
+            0%, 100% { 
+                transform: translateY(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(0px);
+                opacity: 0.15;
+            }
+            25% { 
+                transform: translateY(-30px) rotateX(90deg) rotateY(45deg) rotateZ(45deg) translateZ(50px);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-60px) rotateX(180deg) rotateY(90deg) rotateZ(90deg) translateZ(100px);
+                opacity: 0.2;
+            }
+            75% { 
+                transform: translateY(-30px) rotateX(270deg) rotateY(135deg) rotateZ(135deg) translateZ(50px);
+                opacity: 0.25;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .title {
+            color: #00ffff;
+            font-size: 4rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+            animation: titleGlow3D 3s ease-in-out infinite alternate;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes titleGlow3D {
+            from { 
+                transform: rotateX(0deg) rotateY(0deg);
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    2px 2px 4px rgba(0, 0, 0, 0.8);
+            }
+            to { 
+                transform: rotateX(5deg) rotateY(5deg);
+                text-shadow: 
+                    0 0 15px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 45px #00ffff,
+                    0 0 60px #00ffff,
+                    2px 2px 4px rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        .team-container {
+            position: relative;
+            width: 1600px;
+            height: 1600px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+        }
+
+        .member {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.8),
+                0 10px 25px rgba(0, 255, 255, 0.4),
+                inset 0 0 30px rgba(0, 255, 255, 0.2),
+                0 0 40px rgba(0, 255, 255, 0.3);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 6px solid rgba(0, 255, 255, 0.7);
+            transform-style: preserve-3d;
+            transform: rotateX(15deg) rotateY(15deg) translateZ(20px);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .member:hover {
+            transform: scale(1.15) rotateX(25deg) rotateY(25deg) translateZ(80px);
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.9),
+                0 15px 35px rgba(0, 255, 255, 0.6),
+                inset 0 0 40px rgba(0, 255, 255, 0.3),
+                0 0 60px rgba(255, 0, 255, 0.4);
+            border-color: #ff00ff;
+        }
+
+        .member img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .member:hover img {
+            transform: scale(1.1) rotateY(-15deg);
+            filter: brightness(1.3) contrast(1.2) saturate(1.2);
+        }
+
+        .member-label {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(20px);
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 50, 0.9));
+            color: #00ffff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 10;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .member:hover .member-label {
+            opacity: 1;
+            transform: translateX(-50%) translateZ(30px) scale(1.1);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            background: linear-gradient(135deg, rgba(20, 20, 50, 0.95), rgba(40, 40, 80, 0.95));
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.8),
+                0 0 40px rgba(0, 255, 255, 0.3);
+            border: 2px solid rgba(0, 255, 255, 0.5);
+            transform: scale(0.8);
+            animation: modalSlideIn 0.4s ease-out forwards;
+        }
+
+        @keyframes modalSlideIn {
+            to { transform: scale(1); }
+        }
+
+        .modal-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .modal-info {
+            text-align: center;
+            color: #00ffff;
+        }
+
+        .modal-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+
+        .modal-role {
+            font-size: 1.5rem;
+            color: #ff00ff;
+            margin-bottom: 20px;
+            font-style: italic;
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+        }
+
+        .modal-description {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #00ffff;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        .close:hover {
+            color: #ff00ff;
+            transform: scale(1.2);
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+        }
+
+        /* Static 3D positioning for 6 members in a grid */
+        .member:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            transform: rotateX(15deg) rotateY(15deg) translateZ(20px);
+        }
+
+        .member:nth-child(2) {
+            top: 10%;
+            right: 10%;
+            transform: rotateX(15deg) rotateY(-15deg) translateZ(20px);
+        }
+
+        .member:nth-child(3) {
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%) rotateX(10deg) rotateY(20deg) translateZ(30px);
+        }
+
+        .member:nth-child(4) {
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%) rotateX(10deg) rotateY(-20deg) translateZ(30px);
+        }
+
+        .member:nth-child(5) {
+            bottom: 10%;
+            left: 10%;
+            transform: rotateX(-15deg) rotateY(15deg) translateZ(20px);
+        }
+
+        .member:nth-child(6) {
+            bottom: 10%;
+            right: 10%;
+            transform: rotateX(-15deg) rotateY(-15deg) translateZ(20px);
+        }
+
+
+        .center-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+            background-size: 200% 200%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(255, 0, 255, 0.5),
+                inset 0 0 20px rgba(0, 255, 255, 0.3);
+            animation: pulse3D 2s ease-in-out infinite, gradientShift 3s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes pulse3D {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.2) rotateY(180deg);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            color: rgba(0, 255, 255, 0.9);
+            font-size: 1.5rem;
+            text-align: center;
+            margin-top: 3rem;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            animation: subtitleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes subtitleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .team-container {
+                width: 1200px;
+                height: 1200px;
+            }
+            
+            .member {
+                width: 400px;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .team-container {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                padding: 20px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: repeat(3, 1fr);
+                gap: 20px;
+                align-items: center;
+                justify-items: center;
+            }
+            
+            .member {
+                position: static;
+                width: 150px;
+                height: 150px;
+                transform: none;
+                margin: 10px;
+            }
+
+            .member:nth-child(1),
+            .member:nth-child(2),
+            .member:nth-child(3),
+            .member:nth-child(4),
+            .member:nth-child(5),
+            .member:nth-child(6) {
+                position: static;
+                top: auto;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                transform: none;
+            }
+
+            .center-logo {
+                display: none;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+                margin-top: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .team-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .member {
+                width: 120px;
+                height: 120px;
+                margin: 5px;
+            }
+
+            .member-label {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                bottom: -30px;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                margin-top: 1.5rem;
+            }
+
+            /* Modal adjustments for mobile */
+            .modal-content {
+                max-width: 95%;
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .modal-image {
+                max-width: 100%;
+                margin-bottom: 15px;
+            }
+
+            .modal-name {
+                font-size: 1.8rem;
+            }
+
+            .modal-role {
+                font-size: 1.2rem;
+            }
+
+            .modal-description {
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+
+            .close {
+                font-size: 1.5rem;
+                top: 10px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .team-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                padding: 10px;
+            }
+            
+            .member {
+                width: 100px;
+                height: 100px;
+            }
+
+            .member-label {
+                font-size: 0.6rem;
+                padding: 3px 6px;
+                bottom: -25px;
+            }
+
+            .title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="code-symbol">&lt;/&gt;</div>
+        <div class="code-symbol">{ }</div>
+        <div class="code-symbol">#</div>
+        <div class="code-symbol">@</div>
+        <div class="code-symbol">$</div>
+        <div class="code-symbol">%</div>
+    </div>
+
+    <div class="container">
+        <h1 class="title">The Code Masters</h1>
+        
+        <div class="team-container">
+            <div class="member">
+                <img src="aylex.jpg" alt="Aylex">
+                <div class="member-label">Aylex - Full Stack Developer</div>
+            </div>
+            <div class="member">
+                <img src="janle.jpg" alt="Janle">
+                <div class="member-label">Janle - UI/UX Designer</div>
+            </div>
+            <div class="member">
+                <img src="joben.jpg" alt="Joben">
+                <div class="member-label">Joben - Backend Engineer</div>
+            </div>
+            <div class="member">
+                <img src="rere.jpg" alt="Rere">
+                <div class="member-label">Rere - Frontend Developer</div>
+            </div>
+            <div class="member">
+                <img src="kit.jpg" alt="Kit">
+                <div class="member-label">Kit - DevOps Engineer</div>
+            </div>
+            <div class="member">
+                <img src="akils.jpg" alt="Akils">
+                <div class="member-label">Akils - Project Manager</div>
+            </div>
+            
+            <div class="center-logo">💻</div>
+        </div>
+        
+        <p class="subtitle">Meet our amazing programming team!</p>
+    </div>
+
+    <!-- Modal for member details -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <div class="modal-info">
+                <h2 id="modalName" class="modal-name"></h2>
+                <h3 id="modalRole" class="modal-role"></h3>
+                <p id="modalDescription" class="modal-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Member data with descriptions
+        const memberData = {
+            'aylex': {
+                name: 'Aylex',
+                role: 'Full Stack Developer',
+                description: 'Aylex is our brilliant full-stack developer with expertise in both frontend and backend technologies. With 5+ years of experience, he specializes in React, Node.js, and cloud architecture. Aylex loves solving complex problems and building scalable applications that make a real impact.'
+            },
+            'janle': {
+                name: 'Janle',
+                role: 'UI/UX Designer',
+                description: 'Janle is our creative UI/UX designer who brings beautiful and intuitive designs to life. With a keen eye for detail and user experience, she creates stunning interfaces that are both functional and visually appealing. Her designs have won multiple awards and are loved by users worldwide.'
+            },
+            'joben': {
+                name: 'Joben',
+                role: 'Backend Engineer',
+                description: 'Joben is our backend engineering expert who ensures our systems run smoothly and efficiently. With deep knowledge in database design, API development, and server architecture, he builds robust and secure backend solutions that power our applications.'
+            },
+            'rere': {
+                name: 'Rere',
+                role: 'Frontend Developer',
+                description: 'Rere is our frontend specialist who creates amazing user interfaces with modern web technologies. Passionate about clean code and user experience, she brings designs to life using React, TypeScript, and the latest frontend frameworks. Her attention to detail is unmatched.'
+            },
+            'kit': {
+                name: 'Kit',
+                role: 'DevOps Engineer',
+                description: 'Kit is our DevOps wizard who keeps our infrastructure running smoothly. With expertise in cloud platforms, containerization, and automation, he ensures our applications are deployed reliably and scale efficiently. Kit loves optimizing systems and implementing best practices.'
+            },
+            'akils': {
+                name: 'Akils',
+                role: 'Project Manager',
+                description: 'Akils is our strategic project manager who keeps our team organized and projects on track. With excellent communication skills and technical background, he bridges the gap between business requirements and technical implementation. Akils ensures we deliver high-quality solutions on time.'
+            }
+        };
+
+        // Get modal elements
+        const modal = document.getElementById('memberModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalName = document.getElementById('modalName');
+        const modalRole = document.getElementById('modalRole');
+        const modalDescription = document.getElementById('modalDescription');
+        const closeBtn = document.getElementsByClassName('close')[0];
+
+        // Add click and touch event listeners to all member images
+        document.querySelectorAll('.member').forEach(member => {
+            function openModal() {
+                const img = member.querySelector('img');
+                const alt = img.getAttribute('alt').toLowerCase();
+                
+                if (memberData[alt]) {
+                    modalImage.src = img.src;
+                    modalName.textContent = memberData[alt].name;
+                    modalRole.textContent = memberData[alt].role;
+                    modalDescription.textContent = memberData[alt].description;
+                    
+                    modal.classList.add('show');
+                    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                }
+            }
+
+            // Click event for desktop
+            member.addEventListener('click', openModal);
+            
+            // Touch event for mobile
+            member.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                openModal();
+            });
+        });
+
+        // Close modal when clicking the X
+        closeBtn.addEventListener('click', function() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        });
+
+        // Close modal when clicking outside of it
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        });
+    </script>
+</body>
+</html>
